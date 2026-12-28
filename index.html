@@ -115,7 +115,7 @@ dialog img{display:block;max-width:100%;margin:auto}
  <section id="research"><h2 id="research_title">The research</h2><div class="blocks" id="blocks"></div></section>
  <section id="methods"><h2 id="setup_title">Materials and methods</h2><p id="methods_text"></p><ol class="steps" id="protocol"></ol><div class="photos setup" id="setup"></div></section>
  <section id="data"><h2 id="analysis_title">Data analysis</h2><ol class="pipeline" id="analysis"></ol><p id="analysis_text"></p></section>
- <section id="findings"><h2 id="results_title">Results</h2><div class="big" id="big"></div><p id="results_text"></p>
+ <section id="findings"><h2 id="results_title">Results</h2><div class="big" id="big"></div><div class="blocks" id="results_blocks"></div>
   <table><thead><tr><th scope="col">ID</th><th scope="col">Fasted peak (cpm)</th><th scope="col">After-meal peak (cpm)</th><th scope="col">Channels in 2–4 cpm</th><th scope="col">Power ratio</th></tr></thead><tbody id="rows"></tbody></table>
   <div class="graphs" id="graphs"></div></section>
  <section id="lab"><h2 id="lab_title">My time at the Coleman Lab, Stanford University</h2><div class="story"><figure id="labfig"></figure><div id="entries"></div></div></section>
@@ -155,8 +155,8 @@ const step = x => el('li', {}, el('div', {}, el('h3', { textContent: x.title || 
 fetch(BASE + 'content/egg.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => {
   if (d.badge) { $('badge').textContent = d.badge; $('badge').hidden = false; }
   ['title', 'question_title', 'research_title', 'setup_title', 'analysis_title', 'results_title', 'lab_title', 'video_title'].forEach(k => { if (d[k]) $(k).textContent = d[k]; });
-  ['tagline', 'research_question', 'aim', 'hypothesis', 'methods_text', 'analysis_text', 'results_text'].forEach(k => { $(k).textContent = d[k] || ''; });
-  (d.research || []).forEach(x => $('blocks').append(el('article', {}, el('h3', { textContent: x.heading || '' }), el('p', { textContent: x.text || '' }))));
+  ['tagline', 'research_question', 'aim', 'hypothesis', 'methods_text', 'analysis_text'].forEach(k => { $(k).textContent = d[k] || ''; });
+  [['research', 'blocks'], ['results_blocks', 'results_blocks']].forEach(([k, id]) => (d[k] || []).forEach(x => $(id).append(el('article', {}, el('h3', { textContent: x.heading || '' }), el('p', { textContent: x.text || '' })))));
   (d.protocol || []).forEach(x => $('protocol').append(step(x)));
   (d.setup || []).forEach(x => $('setup').append(figure(x, x.caption || 'Setup photo')));
   (d.analysis || []).forEach(x => $('analysis').append(step(x)));
