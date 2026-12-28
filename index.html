@@ -151,11 +151,11 @@ const picture = (path, alt, wide) => {
   return b;
 };
 const figure = (x, alt, head, wide) => el('figure', {}, head, x.image ? picture(x.image, alt, wide) : el('div', { className: 'pic ph', textContent: 'Picture goes here' }), el('figcaption', { textContent: x.caption || '' }));
-const step = x => el('li', {}, el('div', {}, el('h3', { textContent: x.title || '' }), x.text || ''));
+const step = x => el('li', {}, el('div', {}, x.title && el('h3', { textContent: x.title }), x.text || ''));
 
 fetch(BASE + 'content/egg.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => {
   if (d.badge) { $('badge').textContent = d.badge; $('badge').hidden = false; }
-  ['title', 'question_title', 'research_title', 'setup_title', 'analysis_title', 'results_title', 'lab_title', 'video_title'].forEach(k => { if (d[k]) $(k).textContent = d[k]; });
+  ['title', 'question_title', 'research_title', 'setup_title', 'analysis_title', 'results_title', 'lab_title', 'video_title'].forEach(k => { if (k === 'title') { if (d[k]) $(k).textContent = d[k]; } else if (k in d) { $(k).textContent = d[k] || ''; $(k).hidden = !d[k]; } });
   ['tagline', 'research_question', 'aim', 'hypothesis', 'methods_text', 'analysis_text', 'results_text'].forEach(k => { $(k).textContent = d[k] || ''; });
   (d.research || []).forEach(x => $('blocks').append(el('article', {}, el('h3', { textContent: x.heading || '' }), el('p', { textContent: x.text || '' }))));
   if (d.conclusion) $('conclusion').append(el('article', {}, el('h3', { textContent: d.conclusion_title || 'Conclusion' }), el('p', { textContent: d.conclusion })));
@@ -165,6 +165,7 @@ fetch(BASE + 'content/egg.json', { cache: 'no-cache' }).then(r => { if (!r.ok) t
   (d.results || []).forEach(x => $('big').append(el('div', {}, el('b', { textContent: x.number || '' }), x.text || '')));
   (d.table || []).forEach(x => $('rows').append(el('tr', {}, ...['id', 'fasted', 'after', 'channels', 'ratio'].map(k => el('td', { textContent: x[k] || '' })))));
   (d.graphs || []).forEach(x => $('graphs').append(figure(x, x.title || 'Graph', el('h3', { textContent: x.title || '' }), true)));
+  document.querySelector('#findings table').hidden = !(d.table || []).length;
   $('labfig').append(d.lab_photo ? picture(d.lab_photo, d.lab_caption || d.lab_title) : el('div', { className: 'pic ph', textContent: 'Photo goes here' }), el('figcaption', { textContent: d.lab_caption || '' }));
   (d.story || []).forEach(x => $('entries').append(el('article', {}, el('div', { className: 'label', textContent: x.label || '' }), el('p', { textContent: x.text || '' }))));
   video((d.video_url || '').trim());
