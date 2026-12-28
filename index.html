@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My EGG research · Sarai Deshmukh</title>
+<meta name="description" content="Sarai Deshmukh's electrogastrography research notebook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#008566;--mint:#BCE4D9;--coral:#FF5E45;--deep:#1F4D40;--paper:#FBF8F1;--rule:#D9E6F2;--display:'Abril Fatface',Georgia,serif;--hand:'Caveat',cursive}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper) repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);color:var(--deep);font:300 17px/32px 'Helvetica Neue',Helvetica,Arial,sans-serif}
+body::before{content:"";position:fixed;top:0;bottom:0;left:max(14px,calc(50% - 510px));width:2px;background:#F7B3A8;pointer-events:none}
+main,header,footer{max-width:960px;margin:0 auto;padding-inline:44px 28px;position:relative}
+h1,h2,h3{font-family:var(--display);font-weight:400;color:var(--green);line-height:1.15;margin:0}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);text-wrap:balance}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:24px}
+h3{font-size:1.25rem}
+a{color:var(--green)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+header{padding-top:24px}
+.stamp{display:inline-block;border:2.5px solid var(--coral);color:var(--coral);background:#fff;border-radius:8px;padding:4px 14px;margin:36px 0 16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem;line-height:24px;transform:rotate(-2deg)}
+.tagline{font-size:1.15rem;max-width:36em}
+.wave{display:block;width:100%;height:90px;margin-top:12px}
+.note{font-family:var(--hand);font-size:1.35rem;color:var(--coral);line-height:28px}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pill{font:300 16px/40px 'Helvetica Neue',Helvetica,Arial,sans-serif;padding:0 22px;border-radius:20px;border:1px solid var(--green);background:#fff;color:var(--green);text-decoration:none;cursor:pointer}
+.pill:hover,.pill[aria-pressed=true]{background:var(--green);color:#fff}
+section{padding-top:80px}
+.taped{position:relative;background:#fff;padding:12px;box-shadow:0 8px 22px rgba(31,77,64,.14)}
+.taped::before{content:"";position:absolute;width:96px;height:26px;background:rgba(188,228,217,.85);top:-13px;left:calc(50% - 48px);transform:rotate(-3deg)}
+.video{aspect-ratio:16/9;width:100%;border:0;display:flex;align-items:center;justify-content:center;background:var(--green);color:#fff;text-align:center;padding:16px}
+iframe.video,video.video{padding:0;display:block}
+.entry{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:36px;align-items:center;margin-bottom:56px}
+.entry:nth-child(even){grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.entry:nth-child(even) .polaroid{order:2;transform:rotate(3deg)}
+.polaroid{transform:rotate(-3deg);padding-bottom:8px;margin:0}
+.ph{aspect-ratio:4/3;background:var(--mint);display:flex;align-items:center;justify-content:center;width:100%;color:var(--deep)}
+.polaroid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+figcaption{font-family:var(--hand);font-size:1.3rem;line-height:26px;padding-top:8px;text-align:center}
+.label{color:var(--coral);font-size:1.1rem}
+.steps{list-style:none;padding:0;margin:32px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;counter-reset:s}
+.steps li{background:#fff;border-radius:16px;border:1px solid var(--mint);padding:14px;counter-increment:s;font-size:15px;line-height:24px}
+.steps li::before{content:"0" counter(s);color:var(--coral);font-size:1.3rem;display:block}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px;align-items:start;margin-top:32px}
+.photos figure{margin:0}
+.zoom{display:block;width:100%;border:0;padding:0;background:none;cursor:zoom-in}
+.zoom img{display:block;width:100%;height:auto}
+.setup .zoom img{height:360px;object-fit:contain}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;background:#fff;border-radius:22px;padding:22px;margin-top:40px}
+.lab svg{width:100%;max-width:320px;margin:auto;display:block}
+.dot{cursor:pointer}.dot circle{fill:var(--green);transition:fill .2s}.dot.ref circle{fill:var(--coral)}
+.dot[aria-pressed=true] circle{fill:var(--deep);stroke:var(--coral);stroke-width:4}
+.dot text{fill:#fff;font-size:15px;text-anchor:middle;dominant-baseline:central}
+.toggle{background:#fff;border-radius:22px;padding:22px;margin-bottom:32px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:40px}
+.big div{background:var(--mint);border-radius:22px;padding:20px}
+.big b{font:400 2.8rem/56px var(--display);color:var(--green);display:block}
+.graphs{display:grid;gap:44px}.graphs figure{margin:0}
+.graphs figcaption{font:300 15px/24px 'Helvetica Neue',Helvetica,Arial,sans-serif;text-align:left}
+.sticky{background:#FFE4DF;padding:22px;box-shadow:0 6px 16px rgba(31,77,64,.12);transform:rotate(-.6deg);margin-top:44px}
+.sticky.green{background:var(--mint);transform:rotate(.6deg)}
+p{white-space:pre-line;overflow-wrap:anywhere}
+footer{padding-block:80px 40px;font-size:.9rem}
+dialog{border:0;border-radius:14px;padding:10px;width:min(96vw,1400px);max-height:94vh}
+dialog::backdrop{background:rgba(15,40,33,.85)}
+dialog img{display:block;max-width:100%;max-height:80vh;margin:auto}
+@media(max-width:640px){
+ body{font-size:15px}
+ body::before{left:12px}
+ main,header,footer{padding-inline:26px 18px}
+ section{padding-top:64px}
+ .entry,.entry:nth-child(even),.lab{grid-template-columns:minmax(0,1fr);gap:20px}
+ .entry:nth-child(even) .polaroid{order:0}
+ .setup .zoom img{height:auto;max-height:360px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+ <a href="https://www.sarai.quest/">← sarai.quest</a><br>
+ <span class="stamp" id="badge" hidden></span>
+ <h1 id="title">My EGG research</h1>
+ <p class="tagline" id="tagline"></p>
+ <svg class="wave" viewBox="0 0 900 90" preserveAspectRatio="none" aria-hidden="true"><path id="hero" fill="none" stroke="#FF5E45" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+ <div class="note">an illustration, moving at about 3 waves a minute</div>
+ <nav aria-label="Sections"><a class="pill" href="#video">Video</a><a class="pill" href="#story">My story</a><a class="pill" href="#research">The research</a><a class="pill" href="#results">Results</a></nav>
+</header>
+<main>
+ <section id="video"><h2>Watch the explainer</h2><figure class="taped" style="margin:0"><div id="player" class="video">Video coming soon</div><figcaption id="vcap"></figcaption></figure></section>
+ <section id="story"><h2>My time at Stanford</h2><div id="entries"></div></section>
+ <section id="research"><h2>The question</h2><p id="question"></p>
+  <ol class="steps" id="method"></ol>
+  <h2>The setup</h2><div class="photos setup" id="setup"></div>
+  <div class="lab">
+   <svg viewBox="0 0 260 280" role="group" aria-label="Electrode layout. Choose an electrode."><rect x="20" y="10" width="220" height="260" rx="60" fill="#E8F5F0" stroke="#008566"/><circle cx="130" cy="170" r="4" fill="#1F4D40"/><g id="dots"></g></svg>
+   <div><h3>Tap an electrode</h3><p id="dotinfo" aria-live="polite">Eight active electrodes sat on one sheet of clear medical film, with a shared reference.</p><div class="note">illustrative layout, not exact body positions</div></div>
+  </div>
+ </section>
+ <section id="results"><h2>What the data said</h2>
+  <div class="big" id="big"></div>
+  <div class="toggle">
+   <h3>Before and after eating</h3>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button type="button" class="pill" aria-pressed="true" data-cpm="0.8">Fasted</button><button type="button" class="pill" aria-pressed="false" data-cpm="2.8">After the meal</button></div>
+   <svg class="wave" viewBox="0 0 900 90" preserveAspectRatio="none" role="img" id="demoSvg"><path id="demo" fill="none" stroke="#008566" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+   <div id="demoText" aria-live="polite"></div>
+   <div class="note">five minutes of smooth wave drawn at participant 2's peak frequency, not the recorded trace</div>
+  </div>
+  <div class="graphs" id="graphs"></div>
+  <div class="sticky" id="caveatBox" hidden><h3>What this does not show</h3><p id="caveat"></p></div>
+  <div class="sticky green" id="nextBox" hidden><h3>What comes next</h3><p id="next"></p></div>
+ </section>
+</main>
+<footer>© Sarai Deshmukh</footer>
+<dialog id="box"><form method="dialog"><button class="pill">Close</button></form><img id="boximg" alt=""></dialog>
+<script>
+// Words and pictures are edited at https://saraideshmukh7.github.io/awardspage/admin/
+const BASE = 'https://saraideshmukh7.github.io/awardspage/';
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter(Boolean)); return n; };
+const src = p => /^https?:/.test(p) ? p : BASE + String(p).replace(/^\/+/, '');
+
+const wave = (cycles, shift = 0) => { let d = ''; for (let x = 0; x <= 900; x += 3) d += (x ? 'L' : 'M') + x + ' ' + (45 - 30 * Math.sin(2 * Math.PI * (x / 900 * cycles - shift))).toFixed(1); return d; };
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('hero').setAttribute('d', wave(6));
+// 6 waves across the width, one passing every 20 seconds
+if (!still) requestAnimationFrame(function tick(t) { $('hero').setAttribute('d', wave(6, t / 20000)); requestAnimationFrame(tick); });
+
+const buttons = document.querySelectorAll('[data-cpm]');
+function show(b) {
+  const cpm = Number(b.dataset.cpm);
+  buttons.forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+  $('demo').setAttribute('d', wave(cpm * 5));
+  $('demoText').textContent = b.textContent + ': about ' + cpm + ' waves a minute';
+  $('demoSvg').setAttribute('aria-label', $('demoText').textContent);
+}
+buttons.forEach(b => b.addEventListener('click', () => show(b)));
+show(buttons[0]);
+
+[[75,65,1],[130,50,2],[185,65,3],[75,120,4],[130,108,5],[185,120,6],[100,185,7],[160,185,8],[212,222,'R']].forEach(([x, y, n]) => {
+  const ns = 'http://www.w3.org/2000/svg', g = document.createElementNS(ns, 'g'), c = document.createElementNS(ns, 'circle'), t = document.createElementNS(ns, 'text');
+  g.setAttribute('class', 'dot' + (n === 'R' ? ' ref' : '')); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-pressed', 'false');
+  g.setAttribute('aria-label', n === 'R' ? 'Reference electrode' : 'Channel ' + n);
+  c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 16); t.setAttribute('x', x); t.setAttribute('y', y); t.textContent = n; g.append(c, t);
+  const pick = () => { document.querySelectorAll('.dot').forEach(o => o.setAttribute('aria-pressed', String(o === g))); $('dotinfo').textContent = n === 'R' ? 'Reference: the shared point every channel is measured against.' : 'Channel ' + n + ': one of eight recording points on the abdomen.'; };
+  g.addEventListener('click', pick);
+  g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+  $('dots').append(g);
+});
+
+function video(url) {
+  if (!url) return;
+  const yt = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/);
+  const drive = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/);
+  let node;
+  if (yt || drive) node = el('iframe', { src: yt ? 'https://www.youtube-nocookie.com/embed/' + yt[1] : 'https://drive.google.com/file/d/' + drive[1] + '/preview', title: 'Explainer video', allow: 'fullscreen; encrypted-media; picture-in-picture', allowFullscreen: true });
+  else if (/\.(mp4|webm)(\?|$)/i.test(url)) node = el('video', { src: src(url), controls: true, playsInline: true });
+  else if (/^https?:/.test(url)) node = el('div', {}, el('a', { href: url, textContent: 'Watch the video', className: 'pill' }));
+  else return;
+  node.id = 'player'; node.className = 'video'; $('player').replaceWith(node);
+}
+
+const picture = (path, alt) => {
+  const b = el('button', { type: 'button', className: 'zoom', ariaLabel: 'Enlarge: ' + alt }, el('img', { src: src(path), alt, loading: 'lazy' }));
+  b.addEventListener('click', () => { $('boximg').src = src(path); $('boximg').alt = alt; $('box').showModal(); });
+  return b;
+};
+const figure = (x, alt, head) => el('figure', { className: 'taped' }, head, x.image ? picture(x.image, alt) : el('div', { className: 'ph', textContent: 'Picture goes here' }), el('figcaption', { textContent: x.caption || '' }));
+
+fetch(BASE + 'content/egg.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => {
+  if (d.badge) { $('badge').textContent = d.badge; $('badge').hidden = false; }
+  $('title').textContent = d.title || 'My EGG research';
+  $('tagline').textContent = d.tagline || '';
+  $('vcap').textContent = d.video_caption || '';
+  video((d.video_url || '').trim());
+  (d.story || []).forEach(x => $('entries').append(el('article', { className: 'entry' },
+    el('figure', { className: 'taped polaroid' }, x.photo ? el('img', { src: src(x.photo), alt: x.caption || x.heading, loading: 'lazy' }) : el('div', { className: 'ph', textContent: 'Photo goes here' }), el('figcaption', { textContent: x.caption || '' })),
+    el('div', {}, el('div', { className: 'label', textContent: x.label || '' }), el('h3', { textContent: x.heading }), el('p', { textContent: x.text || '' })))));
+  $('question').textContent = d.question_text || '';
+  (d.method || []).forEach(x => $('method').append(el('li', {}, el('h3', { textContent: x.title }), x.text || '')));
+  (d.setup || []).forEach(x => $('setup').append(figure(x, x.caption || 'Setup photo')));
+  (d.results || []).forEach(x => $('big').append(el('div', {}, el('b', { textContent: x.number }), x.text)));
+  (d.graphs || []).forEach(x => $('graphs').append(figure(x, x.title, el('h3', { textContent: x.title }))));
+  ['caveat', 'next'].forEach(k => { if (d[k]) { $(k).textContent = d[k]; $(k + 'Box').hidden = false; } });
+}).catch(() => { $('tagline').textContent = 'The page content could not load. Please refresh in a minute.'; });
+</script>
+</body>
+</html>
